@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>a little something for you ♡</title>
+<style>
+  :root { --pink:#ff8fbd; --soft:#ffd6e7; --glow:rgba(255,111,174,.55); }
+  * { box-sizing:border-box; }
+  html,body { margin:0; min-height:100%; }
+  body {
+    min-height:100vh; overflow:hidden; display:grid; place-items:center;
+    color:#ffeaf3; background:radial-gradient(ellipse at 50% 42%,#241421 0%,#100d15 48%,#050609 100%);
+    font-family:Georgia,'Times New Roman',serif;
+  }
+  body::before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.2;
+    background-image:radial-gradient(#fff 0.6px,transparent .8px); background-size:5px 5px; }
+  .scanlines { position:fixed; inset:0; z-index:5; pointer-events:none; opacity:.17;
+    background:repeating-linear-gradient(to bottom,transparent 0px,rgba(0,0,0,.3) 1px,transparent 3px,transparent 5px); }
+  .frame { width:min(92vw,650px); min-height:min(88vh,760px); padding:42px 24px 34px;
+    border:1px solid rgba(255,190,218,.35); outline:1px solid rgba(255,190,218,.12); outline-offset:8px;
+    display:flex; flex-direction:column; align-items:center; justify-content:space-between; text-align:center;
+    box-shadow:0 0 70px rgba(255,92,163,.08),inset 0 0 50px rgba(255,92,163,.035); position:relative; }
+  .topline { font:10px/1.8 Arial,sans-serif; letter-spacing:.48em; text-transform:uppercase; color:#d9a9c1; }
+  h1 { margin:16px 0 5px; font-size:clamp(35px,8vw,60px); font-weight:normal; letter-spacing:.015em; text-shadow:0 0 25px var(--glow); }
+  .subtitle { color:#d9b8c8; font-size:16px; letter-spacing:.08em; }
+  .stage { position:relative; width:min(100%,390px); height:330px; display:grid; place-items:center; margin:4px 0; }
+  .halo { position:absolute; width:245px; height:245px; border-radius:50%; background:var(--glow); filter:blur(75px); opacity:.35; animation:breathe 3s ease-in-out infinite; }
+  .kitty { position:relative; font-size:clamp(145px,35vw,220px); line-height:1; filter:drop-shadow(0 10px 24px rgba(255,125,180,.28)); animation:float 3.2s ease-in-out infinite; user-select:none; }
+  .heart { position:absolute; left:50%; top:61%; transform:translate(-50%,-50%); font-size:62px;
+    color:#ff8fbd; text-shadow:0 0 12px #ff5ca3,0 0 32px #ff5ca3; animation:heartbeat 1.25s ease-in-out infinite; }
+  .paw { position:absolute; top:55%; font-size:34px; filter:drop-shadow(0 0 8px var(--glow)); animation:paw 2s ease-in-out infinite; }
+  .paw.left { left:23%; transform:rotate(-25deg); } .paw.right { right:23%; transform:rotate(25deg); animation-delay:1s; }
+  .hint { margin-top:-8px; color:#cba7ba; font-size:15px; line-height:1.8; }
+  button { cursor:pointer; border:1px solid rgba(255,178,211,.7); background:rgba(255,125,180,.08); color:#ffe6f1;
+    padding:16px 30px; letter-spacing:.28em; font:11px Arial,sans-serif; text-transform:uppercase;
+    transition:.25s; box-shadow:0 0 20px rgba(255,111,174,.08); }
+  button:hover { background:rgba(255,125,180,.2); box-shadow:0 0 28px rgba(255,111,174,.25); transform:translateY(-2px); }
+  .footer { color:#b98da5; font:9px Arial,sans-serif; letter-spacing:.45em; text-transform:uppercase; }
+  .message { position:fixed; z-index:10; inset:0; display:grid; place-items:center; padding:24px; background:rgba(4,4,8,.82); backdrop-filter:blur(8px); opacity:0; visibility:hidden; transition:.35s; }
+  .message.show { opacity:1; visibility:visible; }
+  .letter { width:min(100%,430px); padding:38px 28px; border:1px solid rgba(255,178,211,.55); background:linear-gradient(145deg,#21121e,#0d0b12); box-shadow:0 0 55px rgba(255,111,174,.16); transform:translateY(12px); transition:.35s; }
+  .show .letter { transform:translateY(0); }
+  .letter .big { font-size:42px; margin-bottom:15px; }
+  .letter h2 { font-weight:normal; font-size:30px; margin:0 0 18px; }
+  .letter p { color:#e4c6d5; line-height:1.8; font-size:16px; }
+  .close { margin-top:14px; padding:12px 22px; }
+  .floaty { position:fixed; z-index:2; pointer-events:none; color:#ffacd0; animation:rise linear forwards; text-shadow:0 0 12px var(--glow); }
+  @keyframes float { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-13px) rotate(2deg)} }
+  @keyframes breathe { 0%,100%{transform:scale(.88);opacity:.22} 50%{transform:scale(1.12);opacity:.48} }
+  @keyframes heartbeat { 0%,100%{transform:translate(-50%,-50%) scale(1)} 14%{transform:translate(-50%,-50%) scale(1.18)} 28%{transform:translate(-50%,-50%) scale(1)} 42%{transform:translate(-50%,-50%) scale(1.12)} }
+  @keyframes paw { 0%,100%{translate:0 0} 50%{translate:0 -8px} }
+  @keyframes rise { from{transform:translateY(0) rotate(0);opacity:0} 10%{opacity:.9} to{transform:translateY(-110vh) rotate(35deg);opacity:0} }
+  @media(max-height:650px){.frame{min-height:94vh;padding:20px}.stage{height:240px}.kitty{font-size:150px}.heart{font-size:48px}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="scanlines"></div>
+<main class="frame">
+  <header>
+    <div class="topline">✦ &nbsp; a tiny gift for you &nbsp; ✦</div>
+    <h1>hey, you ♡</h1>
+    <div class="subtitle">someone sent you a little love</div>
+  </header>
+  <section class="stage" aria-label="Котик с сердечком">
+    <div class="halo"></div>
+    <div class="kitty">🐱</div>
+    <div class="paw left">♡</div><div class="paw right">♡</div>
+    <div class="heart">♥</div>
+  </section>
+  <div class="hint">a little reminder<br>that you are loved</div>
+  <button id="open">open your surprise &nbsp; ♡</button>
+  <footer class="footer">made with love · just for you</footer>
+</main>
+<div class="message" id="message" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+  <div class="letter">
+    <div class="big">♡</div>
+    <h2 id="letter-title">for Vadim</h2>
+    <p>Просто хотела напомнить тебе,<br>что ты очень особенный для меня.<br><br>Обнимаю крепко-крепко. ♡</p>
+    <button class="close" id="close">close with love</button>
+  </div>
+</div>
+<script>
+  const message = document.getElementById('message');
+  document.getElementById('open').addEventListener('click', () => message.classList.add('show'));
+  document.getElementById('close').addEventListener('click', () => message.classList.remove('show'));
+  message.addEventListener('click', e => { if (e.target === message) message.classList.remove('show'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') message.classList.remove('show'); });
+  const symbols = ['♡','♥','✦','✧','⋆'];
+  function sparkle(x = Math.random()*innerWidth, y = innerHeight+20) {
+    const el = document.createElement('span'); el.className = 'floaty';
+    el.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left = x+'px'; el.style.top = y+'px';
+    el.style.fontSize = (10+Math.random()*17)+'px';
+    el.style.animationDuration = (5+Math.random()*6)+'s';
+    document.body.appendChild(el); setTimeout(()=>el.remove(),11500);
+  }
+  setInterval(()=>sparkle(),520);
+  document.addEventListener('pointermove', e => { if(Math.random()>.72) sparkle(e.clientX,e.clientY); });
+</script>
+</body>
+</html>
